@@ -4,11 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\Game;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class GameTranslationController extends Controller
 {
     public function edit(Game $game)
     {
+        Gate::authorize('update', $game);
+
         $game->load('translations');
 
         return view('games.translations', [
@@ -19,6 +22,8 @@ class GameTranslationController extends Controller
 
     public function update(Request $request, Game $game)
     {
+        Gate::authorize('update', $game);
+
         $locales = array_keys(config('app.supported_locales'));
 
         $data = $request->validate([

@@ -5,9 +5,11 @@
 @section('content')
     <h1>Довідник країн</h1>
 
-    <p>
-        <a href="{{ route('country.create') }}">Додати країну</a>
-    </p>
+    @role('admin')
+        <p>
+            <a href="{{ route('country.create') }}">Додати країну</a>
+        </p>
+    @endrole
 
     <table>
         <thead>
@@ -29,7 +31,9 @@
                 </td>
                 <td>{{ number_format($country->population, 0, ',', ' ') }}</td>
                 <td>
-                    <a href="{{ route('country.edit', $country) }}">Редагувати</a>
+                    @role('admin')
+                        <a href="{{ route('country.edit', $country) }}">Редагувати</a>
+                    @endrole
                 </td>
             </tr>
         @endforeach

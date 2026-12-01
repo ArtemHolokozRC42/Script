@@ -15,7 +15,9 @@
     <p style="white-space: pre-line">{{ $blog->text }}</p>
 
     <p>
-        <a href="{{ route('blog.edit', $blog) }}">Редагувати</a> |
+        @can('update', $blog)
+            <a href="{{ route('blog.edit', $blog) }}">Редагувати</a> |
+        @endcan
         <a href="{{ route('blog.index') }}">До блогу</a>
     </p>
     <div class="tags">

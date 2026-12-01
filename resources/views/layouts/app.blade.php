@@ -13,6 +13,9 @@
     label { display: block; margin-bottom: 4px; }
     input, textarea { width: 100%; padding: 8px; box-sizing: border-box; }
     .error { color: #c0392b; font-size: 14px; margin-top: 4px; }
+    .status { background: #e8f5e9; padding: 8px 12px; }
+    label.check { display: inline-block; margin-right: 16px; }
+    label.check input { width: auto; }
     button { background: #1b2838; color: #fff; border: 0; padding: 10px 20px; cursor: pointer; }
     button:hover { background: #66c0f4; }
     body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f8; }
@@ -60,20 +63,33 @@
         <a href="{{ route('country.index') }}">Країни</a>
         <a href="{{ route('contact.show') }}">Контакти</a>
 
-        @auth
-            <a href="{{ route('dashboard') }}">Особистий кабінет</a>
-            <a href="{{ route('games.admin') }}">Керування іграми</a>
-            <a href="{{ route('blog.admin') }}">Керування блогом</a>
-            <a href="{{ route('filters.index') }}">Мітки</a>
-            <a href="{{ route('stats.pages') }}">Статистика</a>
-            <a href="{{ route('users.index') }}">Користувачі</a>
-            <a href="{{ route('profile.edit') }}">Мій профіль</a>
+    @auth
+        <a href="{{ route('cabinet') }}">Особистий кабінет</a>
 
-            <form method="POST" action="{{ route('logout') }}" class="nav-form">
-                @csrf
-                <button type="submit">Вийти ({{ auth()->user()->name }})</button>
-            </form>
-        @endauth
+        @can('create', App\Models\Game::class)
+            <a href="{{ route('games.admin') }}">Керування іграми</a>
+        @endcan
+
+        @can('create', App\Models\Blog::class)
+            <a href="{{ route('blog.admin') }}">Керування блогом</a>
+        @endcan
+
+        @role('admin')
+        <a href="{{ route('filters.index') }}">Мітки</a>
+        <a href="{{ route('users.index') }}">Користувачі</a>
+        @endrole
+
+        @can('viewStats')
+            <a href="{{ route('stats.pages') }}">Статистика</a>
+        @endcan
+
+        <a href="{{ route('profile.edit') }}">Мій профіль</a>
+
+        <form method="POST" action="{{ route('logout') }}" class="nav-form">
+            @csrf
+            <button type="submit">Вийти ({{ auth()->user()->name }})</button>
+        </form>
+    @endauth
 
         @guest
             <a href="{{ route('login') }}">Увійти</a>
