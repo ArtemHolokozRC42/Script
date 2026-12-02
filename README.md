@@ -1,7 +1,8 @@
-## Автентифікація та доступ (Laravel Breeze)
-- Реєстрація, вхід, вихід, відновлення пароля: `/register`, `/login`, `/forgot-password`.
-- Публічні маршрути: головна, перегляд ігор, блогу, платформ і країн, контакти.
-- Захищені (middleware `auth`): керування іграми (`/games/admin`, створення, редагування, видалення, переклади), адмінка блогу, мітки, статистика, `/users`, `/dashboard`, `/profile`.
-- Меню залежить від стану входу (`@auth` / `@guest`); у кабінеті `/dashboard` відображаються ігри поточного користувача.
-- Інтерфейс Breeze українською: `lang/uk.json`, `lang/uk/*.php`.
-- Стилі Breeze зібрані окремо (`resources/css/breeze.css`), щоб не змінювати вигляд решти сторінок. Після `npm install` виконайте `npm run build`.
+## Ролі та доступ (RBAC)
+Пакет `spatie/laravel-permission`. Ролі: `admin`, `manager`, `author`, `player`.
+Дозволи: `createPost`, `updatePost`, `updateOwnPost`, `createGame`, `updateGame`, `updateOwnGame`, `deleteGame`.
+- Політики: `app/Policies` (`GamePolicy`, `BlogPolicy`, `UserPolicy`) — перевіряють належність запису користувачу (`user_id`).
+- Глобальне правило адміністратора: `Gate::before` в `AppServiceProvider`; правило `viewStats` для статистики.
+- Маршрути: `auth`, `role:admin`, `permission:...`, `can:viewStats`.
+- Тестові облікові записи (локально): `admin|author|other|manager|player.lab9@example.test`, пароль `Lab9-Temporary!`.
+- Ролі й дозволи відтворюються командою `php artisan db:seed --class=RbacSeeder`.

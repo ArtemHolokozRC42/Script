@@ -51,7 +51,9 @@
     </form>
     <h1>Адміністрування блогу</h1>
 
-    <p><a href="{{ route('blog.create') }}">Додати запис</a></p>
+    @can('create', App\Models\Blog::class)
+        <p><a href="{{ route('blog.create') }}">Додати запис</a></p>
+    @endcan
 
     <table>
         <thead>
@@ -79,13 +81,17 @@
                 </td>
                 <td>{{ $blog->dt_created->format('d.m.Y H:i') }}</td>
                 <td>
-                    <a href="{{ route('blog.edit', $blog) }}">Редагувати</a>
-                    <form method="POST" action="{{ route('blog.destroy', $blog) }}"
-                          style="display:inline" onsubmit="return confirm('Видалити запис?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit">Видалити</button>
-                    </form>
+                    @can('update', $blog)
+                        <a href="{{ route('blog.edit', $blog) }}">Редагувати</a>
+                    @endcan
+                    @can('delete', $blog)
+                        <form method="POST" action="{{ route('blog.destroy', $blog) }}"
+                              style="display:inline" onsubmit="return confirm('Видалити запис?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">Видалити</button>
+                        </form>
+                    @endcan
                 </td>
             </tr>
         @empty

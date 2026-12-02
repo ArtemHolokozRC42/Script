@@ -7,6 +7,7 @@ use App\Models\Game;
 use App\Models\Platform;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Gate;
 use App\Queries\GameFilter;
 
 class GameController extends Controller
@@ -49,6 +50,8 @@ class GameController extends Controller
 
     public function create()
     {
+        Gate::authorize('create', Game::class);
+
         return view('games.create', [
             'platforms' => Platform::orderBy('name')->pluck('name', 'id'),
         ]);
@@ -56,6 +59,8 @@ class GameController extends Controller
 
     public function store(GameRequest $request)
     {
+        Gate::authorize('create', Game::class);
+
         $data = $request->validated();
 
         $game = Game::create([
@@ -77,6 +82,8 @@ class GameController extends Controller
 
     public function edit(Game $game)
     {
+        Gate::authorize('update', $game);
+
         $game->load('platforms');
 
         return view('games.edit', [
@@ -88,6 +95,8 @@ class GameController extends Controller
 
     public function update(GameRequest $request, Game $game)
     {
+        Gate::authorize('update', $game);
+
         $data = $request->validated();
 
         $game->update(Arr::except($data, ['platforms']));
@@ -98,6 +107,8 @@ class GameController extends Controller
 
     public function destroy(Game $game)
     {
+        Gate::authorize('delete', $game);
+
         $game->delete();
 
         return redirect()->route('games.index');

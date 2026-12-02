@@ -8,12 +8,16 @@
     <p><strong>Код:</strong> {{ $country->code }}</p>
     <p><strong>Населення:</strong> {{ number_format($country->population, 0, ',', ' ') }}</p>
 
-    <p><a href="{{ route('country.edit', $country) }}">Редагувати</a></p>
+    @role('admin')
+        <p><a href="{{ route('country.edit', $country) }}">Редагувати</a></p>
+    @endrole
     <p><a href="{{ route('country.index') }}">Повернутися до списку</a></p>
 
-    <form method="POST" action="{{ route('country.destroy', $country) }}">
-        @csrf
-        @method('DELETE')
-        <button type="submit">Видалити</button>
-    </form>
+    @role('admin')
+        <form method="POST" action="{{ route('country.destroy', $country) }}">
+            @csrf
+            @method('DELETE')
+            <button type="submit">Видалити</button>
+        </form>
+    @endrole
 @endsection

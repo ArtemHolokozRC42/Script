@@ -45,7 +45,9 @@
         <a href="{{ route('games.admin') }}">Скинути фільтри</a>
     </form>
 
-    <p><a href="{{ route('games.create') }}">Додати гру</a></p>
+    @can('create', App\Models\Game::class)
+        <p><a href="{{ route('games.create') }}">Додати гру</a></p>
+    @endcan
 
     <table>
         <thead>
@@ -77,13 +79,17 @@
                 <td>${{ number_format($game->price, 2, ',', ' ') }}</td>
                 <td>{{ $game->release_year }}</td>
                 <td>
-                    <a href="{{ route('games.edit', $game) }}">Редагувати</a>
-                    <form method="POST" action="{{ route('games.destroy', $game) }}"
-                          style="display:inline" onsubmit="return confirm('Видалити гру?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit">Видалити</button>
-                    </form>
+                    @can('update', $game)
+                        <a href="{{ route('games.edit', $game) }}">Редагувати</a>
+                    @endcan
+                    @can('delete', $game)
+                        <form method="POST" action="{{ route('games.destroy', $game) }}"
+                              style="display:inline" onsubmit="return confirm('Видалити гру?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">Видалити</button>
+                        </form>
+                    @endcan
                 </td>
             </tr>
         @empty

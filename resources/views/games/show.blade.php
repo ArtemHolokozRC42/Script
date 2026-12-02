@@ -24,15 +24,19 @@
     <p><strong>Опис:</strong> {{ $game->localizedDescription() ?? '—' }}</p>
 
     <p>
-        <a href="{{ route('games.edit', $game) }}">Редагувати</a> |
-        <a href="{{ route('games.translations.edit', $game) }}">Переклади</a> |
+        @can('update', $game)
+            <a href="{{ route('games.edit', $game) }}">Редагувати</a> |
+            <a href="{{ route('games.translations.edit', $game) }}">Переклади</a> |
+        @endcan
         <a href="{{ route('games.index') }}">Повернутися до списку</a>
     </p>
 
-    <form method="POST" action="{{ route('games.destroy', $game) }}"
-          onsubmit="return confirm('Видалити гру?')">
-        @csrf
-        @method('DELETE')
-        <button type="submit">Видалити</button>
-    </form>
+    @can('delete', $game)
+        <form method="POST" action="{{ route('games.destroy', $game) }}"
+              onsubmit="return confirm('Видалити гру?')">
+            @csrf
+            @method('DELETE')
+            <button type="submit">Видалити</button>
+        </form>
+    @endcan
 @endsection
